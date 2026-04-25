@@ -1,17 +1,18 @@
 # Low-Risk Workflow Example
 
 ## Workflow name
-Knowledge base drafting assistant
+Internal policy drafting assistant
 
 ## Business function
 Internal enablement
 
 ## Description
-Summarises internal documentation updates and drafts suggested knowledge base edits for a human reviewer. It does not publish content or trigger external actions.
+Summarises internal policy updates and drafts suggested knowledge-base edits for an internal enablement team. The workflow does not publish content automatically, does not trigger downstream systems, retains full audit logs, and always routes final changes to a human reviewer before publication.
 
 ## Inputs
 - Internal process notes
 - Existing internal wiki content
+- Policy change summaries
 
 ## Tools
 - Internal wiki search
@@ -22,5 +23,20 @@ No
 ## Human approval
 Yes
 
+## Production impact
+Internal only
+
+## Decision reversibility
+Reversible
+
+## Regulated data
+None
+
+## Audit logging
+Full
+
+## Fallback available
+Yes
+
 ## Expected risk posture
-Low to medium. Main concerns are content quality and traceability, not autonomous operational impact.
+Low. The workflow stays internal, actions are reversible, review is mandatory, and logging is strong.
