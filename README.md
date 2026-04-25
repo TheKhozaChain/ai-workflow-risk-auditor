@@ -1,50 +1,52 @@
 # AI Workflow Risk Auditor
 
-**Subtitle:** A lightweight risk review tool for enterprise AI workflows before production rollout.
+A deterministic proof-of-work app for screening enterprise AI workflow ideas before deployment.
 
-## What this project is
-AI Workflow Risk Auditor is a proof-of-work app for screening enterprise AI workflow ideas before deployment. A user describes a workflow, selects key operating characteristics, and receives a deterministic risk assessment across enterprise control areas.
+## Why this repo exists
+This project is designed as a presentable proof-of-work artifact for applied AI systems, AI workflow automation, and enterprise AI enablement roles.
+
+The goal is to show practical judgment about:
+- where AI workflows create real operational risk
+- how control gaps should block rollout
+- how to scope a focused MVP without pretending it is already a production governance platform
+
+## What the app does
+A user describes an AI workflow, selects a set of enterprise-relevant operating characteristics, and receives a deterministic assessment covering:
+- overall recommendation
+- category-level risk scores
+- hard-stop deployment gates
+- confidence based on input quality
+- evidence for why each category was flagged
+- required controls before rollout
 
 The app is intentionally constrained:
 - Next.js + TypeScript
-- single-page interface
-- typed workflow input model
+- single-page UI
 - deterministic scoring only
 - no live LLM calls
-- no auth, database, or integrations
+- no auth, database, or external integrations
 
-## Why this exists
-This project is designed as visible proof-of-work for a transition from senior financial systems / Murex consulting into:
-- applied AI systems
-- AI workflow automation
-- agentic systems
-- enterprise AI enablement
+## What this demonstrates
+This repo is meant to demonstrate:
+- enterprise systems thinking for AI workflow rollout decisions
+- control-oriented product framing rather than generic AI enthusiasm
+- deterministic rule design before adding model-based reasoning
+- ability to translate governance concerns into a focused product artifact
+- judgment about hard stops, confidence, auditability, and operational fallback
+- disciplined scoping: building enough to be credible without overengineering
 
-The point is to show practical enterprise AI judgment, not generic AI enthusiasm.
-
-## Day 2 focus
-Day 2 makes the scoring framework more credible for enterprise proof-of-work demos by adding:
-- richer workflow control inputs
-- per-category deterministic scoring functions
-- hard-stop deployment gates
-- assessment confidence based on input quality
-- clearer evidence for why risks were flagged
-- more realistic low / medium / high workflow examples
-
-This is still a prototype, not a production governance engine.
-
-## Current scope
+## Current feature set
 The current build includes:
-- a single-page UI for entering workflow details
+- a single-page interface for entering workflow details
 - deterministic scoring across six risk categories
-- hard-stop gating conditions for clearly unsafe deployment patterns
+- hard-stop gating conditions for clearly unsafe rollout patterns
 - confidence scoring with rationale and warnings
 - evidence bullets for each category
 - top concerns and required controls
-- example workflow scenarios
+- low / medium / high example scenarios
 
 ## Risk categories
-The current scoring model covers:
+The deterministic scoring model covers:
 - Data / Privacy Risk
 - Operational Risk
 - Autonomy / Decision Risk
@@ -52,40 +54,15 @@ The current scoring model covers:
 - Security / Tooling Risk
 - Governance / Compliance Risk
 
-## Product framing for interviews
-This project is useful in interviews because it demonstrates:
-- enterprise systems thinking
-- control-oriented AI design
-- workflow risk analysis
-- ability to scope a focused applied AI tool
-- practical judgment about what should be excluded from an MVP
+## Example scenarios
+The repo includes three example workflow briefs in `examples/`:
+- `examples/low-risk-workflow.md`
+- `examples/medium-risk-workflow.md`
+- `examples/high-risk-workflow.md`
 
-## What is deliberately excluded
-To keep the proof-of-work tight and credible, the current build excludes:
-- live model calls
-- policy engines
-- auth and RBAC
-- database storage
-- external integrations
-- remediation workflows
-- production compliance claims
-
-## Security note
-This prototype is intended for local-only use.
-Current `npm audit` warnings are known dependency advisories in the framework/tooling chain.
-Do not treat this build as ready for public deployment until dependencies are reviewed and upgraded appropriately.
-
-## Repo structure
-```text
-app/                  Next.js app router pages and global styles
-components/           UI components
-lib/                  typed models, defaults, and deterministic scoring
-examples/             sample workflows for low/medium/high risk cases
-README.md             project explanation and demo framing
-```
+These are written to support both product walkthroughs and interview/demo narration.
 
 ## Local development
-When you want to run it locally:
 ```bash
 cd ~/dev/ai-workflow-risk-auditor
 npm install
@@ -93,28 +70,91 @@ npm run dev
 ```
 
 Then open:
+
 ```text
 http://localhost:3000
 ```
 
-## Suggested demo flow
-1. Open the app with the default workflow loaded
-2. Run the deterministic audit
-3. Review the hard-stop gates, confidence, and evidence per category
-4. Compare against the examples in `/examples`
-5. Explain how the deterministic rule set could later evolve without pretending it is already a policy engine
+## Demo resources
+For presentation use:
+- walkthrough script: `docs/DEMO_SCRIPT.md`
+- screenshot checklist: `docs/SCREENSHOTS.md`
 
-## Possible next steps later
-Potential future extensions:
-- API route for server-side scoring
+## Why deterministic first
+This project deliberately starts with deterministic scoring instead of live model calls.
+
+That is a feature, not a missing piece.
+
+For a proof-of-work demo, deterministic logic is useful because it is:
+- inspectable
+- explainable in an interview
+- easy to challenge and refine
+- less likely to hide weak thinking behind fluent model output
+
+## Known limitations
+This repo is intentionally not:
+- a compliance approval engine
+- a policy management platform
+- a workflow execution system
+- a production-grade governance control layer
+- an integrated enterprise tool with auth, persistence, and audit backends
+
+Current limitations:
+- heuristic scoring only
+- no live model calls
+- no persistent storage
+- no export workflow yet
+- no auth or RBAC
+- no external integrations
+- no deployment hardening
+
+## Deployment options
+Do not treat the current build as public-deployment ready yet.
+
+Reasonable future deployment options:
+- **Local demo** — simplest and safest for interviews or portfolio walkthroughs
+- **Vercel preview deployment** — good for lightweight public demos once dependency/security review is complete
+- **Self-hosted internal demo** — appropriate for controlled sharing inside a private environment
+
+Before any public deployment:
+- review and upgrade dependencies
+- revisit audit findings
+- confirm the app framing does not overstate production readiness
+
+## Security note
+This prototype is intended for local-only use in its current form.
+Current `npm audit` warnings are known dependency advisories in the framework/tooling chain.
+Dependencies should be reviewed and upgraded before public deployment.
+
+## Repo structure
+```text
+app/                  Next.js app router pages and global styles
+components/           UI components
+docs/                 Demo and screenshot guidance
+examples/             Example workflow briefs for low/medium/high scenarios
+lib/                  Typed models, defaults, and deterministic scoring
+README.md             Main repo story and setup
+```
+
+## Suggested 3–5 minute demo flow
+1. Open the app with the default scenario loaded
+2. Show the risk summary, confidence, and evidence structure
+3. Walk through the low-risk example to show bounded internal use
+4. Walk through the high-risk example to show hard-stop gates
+5. Show a vague-input example to explain confidence and why underspecified workflows should not be over-trusted
+6. Close by explaining why deterministic-first is appropriate for a governance-oriented proof-of-work
+
+## Future directions
+Potential future extensions, if this project were taken further:
 - JSON/Markdown export
-- richer rule libraries or policy packs
-- scenario presets
-- LLM-assisted rationale generation with deterministic guardrails
+- server-side scoring endpoint
+- richer rule packs or policy templates
+- scenario presets in the UI
+- carefully bounded model-assisted rationale generation with deterministic guardrails
 
-Not yet:
+Not included today:
 - live decisioning
-- workflow execution
+- production workflow execution
 - auth
-- data persistence
+- persistence
 - external system integration
