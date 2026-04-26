@@ -8,3 +8,4 @@ node_modules/
 state/
 tsconfig.tsbuildinfo
 tsconfig.typecheck.tsbuildinfo
+.test-dist/

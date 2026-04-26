@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { assessWorkflowRisk } from "@/lib/scoring";
+import { cloneWorkflowInput, workflowScenarios } from "@/lib/scenarios";
 import {
   AuditAssessment,
   AuditLogging,
@@ -35,8 +36,6 @@ const requiredFieldLabels: Record<keyof Pick<WorkflowInput, "workflowName" | "wo
   businessFunction: "business function",
 };
 
-const cloneWorkflowInput = (input: WorkflowInput): WorkflowInput => ({ ...input });
-
 const inputsMatch = (left: WorkflowInput, right: WorkflowInput) => JSON.stringify(left) === JSON.stringify(right);
 
 export function RiskAuditorPage({ initialInput, initialAssessment }: RiskAuditorPageProps) {
@@ -55,6 +54,11 @@ export function RiskAuditorPage({ initialInput, initialAssessment }: RiskAuditor
 
   const updateField = <K extends keyof WorkflowInput>(key: K, value: WorkflowInput[K]) => {
     setInput((current) => ({ ...current, [key]: value }));
+    setValidationMessage(null);
+  };
+
+  const loadScenario = (scenarioInput: WorkflowInput) => {
+    setInput(cloneWorkflowInput(scenarioInput));
     setValidationMessage(null);
   };
 
@@ -88,9 +92,33 @@ export function RiskAuditorPage({ initialInput, initialAssessment }: RiskAuditor
           <p className="text-sm uppercase tracking-[0.2em] text-cyan-300">AI Workflow Risk Auditor</p>
           <h1 className="mt-3 text-3xl font-semibold text-white">A deterministic enterprise risk screen for AI workflow rollout decisions.</h1>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-300">
-            Day 2: stronger rule-based scoring, deployment gates, confidence scoring, and evidence-driven rationale. No live
-            model calls. No persistence. No integrations.
+            Rule-based scoring, deployment gates, confidence scoring, and evidence-driven rationale. No live model calls.
+            No persistence. No integrations.
           </p>
+
+          <section className="mt-8 rounded-xl border border-slate-800 bg-slate-950/50 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-400">Scenario presets</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-300">
+                  Load a deterministic demo case, then run the audit to update the result.
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {workflowScenarios.map((scenario) => (
+                <button
+                  key={scenario.key}
+                  type="button"
+                  onClick={() => loadScenario(scenario.input)}
+                  className="rounded-lg border border-slate-700 bg-slate-900 p-3 text-left transition hover:border-cyan-400/70 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                >
+                  <span className="block text-sm font-semibold text-slate-100">{scenario.label}</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-400">{scenario.description}</span>
+                </button>
+              ))}
+            </div>
+          </section>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <Field label="Workflow name" required>
@@ -230,7 +258,7 @@ export function RiskAuditorPage({ initialInput, initialAssessment }: RiskAuditor
             {validationMessage ? <p className="text-rose-300">{validationMessage}</p> : null}
             {isOutOfDate ? <p className="text-amber-300">Assessment out of date — rerun audit.</p> : null}
             {lastRunAt ? <p className="text-slate-400">Last run: {lastRunAt}</p> : null}
-            <p className="text-xs text-slate-500">Deterministic Day 2 assessment. Useful for proof-of-work demos, not a compliance approval tool.</p>
+            <p className="text-xs text-slate-500">Deterministic assessment. Useful for proof-of-work demos, not a compliance approval tool.</p>
           </div>
         </section>
 
